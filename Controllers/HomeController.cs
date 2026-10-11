@@ -41,7 +41,8 @@ namespace SongList.Controllers
             }
             if (!_Cache.TryGetValue($"index:{token}", out SearchCondition? condition) || condition is null)
             {
-                return NotFound();
+                var initialViewModel = _IndexService.CreateIndexViewModel(new SearchCondition(), search: false);
+                return View(initialViewModel);
             }
             var viewmodel = _IndexService.CreateIndexViewModel(condition, search: true);
             return View(viewmodel);
