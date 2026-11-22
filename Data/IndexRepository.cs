@@ -23,7 +23,8 @@ namespace Index.Repository
             {
                 StringBuilder sb = new StringBuilder();
                 sb.AppendLine("select group_name ");
-                sb.AppendLine("     , description ");
+                sb.AppendLine("     , coalesce(description, '') as description ");
+                sb.AppendLine("     , coalesce(canonical_url, '') as canonical_url ");
                 sb.AppendLine("  from group_list ");
                 sb.AppendLine(" where group_code = @group_code ");
                 using (var cmd = new NpgsqlCommand(sb.ToString(), conn))
@@ -35,6 +36,7 @@ namespace Index.Repository
                         {
                             groupList.GroupName = reader.GetString(0);
                             groupList.Description = reader.GetString(1);
+                            groupList.CanonicalUrl = reader.GetString(2);
                         }
                     }
                 }

@@ -15,6 +15,7 @@ namespace SongList.Models.ViewModels
     {
         public string GroupName { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
+        public string CanonicalUrl { get; set; } = string.Empty;
     }
     public class MemberListModel
     {

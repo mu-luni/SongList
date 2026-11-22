@@ -5,6 +5,8 @@
 	GroupListModel gItem = Model.groupList;
 	ViewData["Title"] = @gItem.GroupName + "曲リスト";
 	ViewData["Description"] = @gItem.Description;
+	ViewData["CanonicalUrl"] = gItem.CanonicalUrl;
+	ViewData["Robots"] = Context.Request.Query.ContainsKey("token") ? "noindex, follow" : "index, follow";
 }
 
 <!-- 検索フォーム -->
